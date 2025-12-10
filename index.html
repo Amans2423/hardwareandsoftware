@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ICT Olympiad Practice Quiz – Hardware & Software</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      background: #020617;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      padding: 24px 20px 32px;
+      border: 1px solid #1f2937;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: #facc15;
+    }
+
+    .tagline {
+      font-size: 0.95rem;
+      color: #9ca3af;
+    }
+
+    .info-strip {
+      margin-top: 14px;
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.06), rgba(59, 130, 246, 0.06));
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      color: #d1d5db;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pill {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      color: #bfdbfe;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    .topic {
+      margin: 18px 0;
+      padding: 16px 14px 18px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.15), transparent 55%),
+                  #020617;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-label {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #9ca3af;
+    }
+
+    .key-points {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+    }
+
+    .key-points ul {
+      margin-left: 18px;
+      margin-top: 4px;
+    }
+
+    .key-points li {
+      margin: 2px 0;
+      font-size: 0.9rem;
+    }
+
+    .questions h3 {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: #f9fafb;
+    }
+
+    .question-block {
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      transition: border-color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .question-block.correct {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
+    }
+
+    .question-block.incorrect {
+      border-color: #f97373;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.4);
+    }
+
+    .question-text {
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .options {
+      margin-left: 14px;
+      margin-top: 4px;
+    }
+
+    .options label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+      cursor: pointer;
+    }
+
+    .options input {
+      margin-right: 4px;
+    }
+
+    .feedback {
+      font-size: 0.82rem;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .feedback.correct {
+      color: #4ade80;
+    }
+
+    .feedback.incorrect {
+      color: #fca5a5;
+    }
+
+    .feedback.neutral {
+      color: #e5e7eb;
+    }
+
+    .explanation {
+      font-size: 0.82rem;
+      margin-top: 4px;
+      color: #9ca3af;
+      display: none;
+    }
+
+    .explanation strong {
+      color: #e5e7eb;
+    }
+
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #check-answers {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45);
+    }
+
+    #reset-quiz {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: #e5e7eb;
+    }
+
+    #result {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 12px 24px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .topic {
+        padding: 12px 10px 14px;
+      }
+
+      .info-strip {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ICT Olympiad – Hardware &amp; Software Practice Quiz</h1>
+      <p class="tagline">
+        First read the important points, then answer the questions based on those points.
+      </p>
+      <div class="info-strip">
+        <span class="pill">48 MCQ + Explanations</span>
+        <span class="pill">Covers: Hardware, Software, CPU, OS, Storage &amp; more</span>
+        <span class="pill">Level: Middle / High School</span>
+      </div>
+    </header>
+
+    <!-- 1. Hardware and Software -->
+    <section class="topic" id="hardware-software">
+      <div class="topic-header">
+        <h2>1. Hardware and Software</h2>
+        <span class="topic-label">Basics of computer system</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Hardware</strong> = physical parts of a computer (you can touch them): keyboard, mouse, monitor, CPU cabinet, printer etc.</li>
+          <li><strong>Software</strong> = programs and instructions that tell the hardware what to do (you cannot touch software).</li>
+          <li><strong>System software</strong> controls the overall working of the computer (example: Windows, Linux, macOS).</li>
+          <li><strong>Application software</strong> is used to do specific tasks (example: MS Word, PowerPoint, web browser, games).</li>
+          <li>Hardware and software always work <strong>together</strong>. Without software, hardware is useless; without hardware, software cannot run.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q1. Which of the following is <strong>only hardware</strong>?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q1" data-correct="true" /> Monitor</label>
+            <label><input type="radio" name="q1" data-correct="false" /> MS Word</label>
+            <label><input type="radio" name="q1" data-correct="false" /> Windows 11</label>
+            <label><input type="radio" name="q1" data-correct="false" /> Google Chrome</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Monitor is a physical device (hardware). MS Word, Windows 11 and Google Chrome are software programs.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q2. MS Excel is an example of:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q2" data-correct="false" /> System software</label>
+            <label><input type="radio" name="q2" data-correct="true" /> Application software</label>
+            <label><input type="radio" name="q2" data-correct="false" /> Hardware device</label>
+            <label><input type="radio" name="q2" data-correct="false" /> Operating system</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> MS Excel is used to do a specific task (spreadsheet work), so it is application software.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q3. Which of these pairs is correctly matched?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q3" data-correct="true" /> Hardware – Keyboard</label>
+            <label><input type="radio" name="q3" data-correct="false" /> Hardware – Windows</label>
+            <label><input type="radio" name="q3" data-correct="false" /> Software – Mouse</label>
+            <label><input type="radio" name="q3" data-correct="false" /> Software – Monitor</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Keyboard is a physical device, so it is hardware. Windows is software.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q4. Which statement about hardware and software is <strong>correct</strong>?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q4" data-correct="false" /> Hardware can work without any software.</label>
+            <label><input type="radio" name="q4" data-correct="true" /> Hardware and software depend on each other.</label>
+            <label><input type="radio" name="q4" data-correct="false" /> Software is always visible on the table.</label>
+            <label><input type="radio" name="q4" data-correct="false" /> Software is also a physical device.</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Hardware and software must work together. One is useless without the other.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Types of Computers -->
+    <section class="topic" id="types-of-computers">
+      <div class="topic-header">
+        <h2>2. Types of Computers</h2>
+        <span class="topic-label">By size and power</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Microcomputers</strong> are small, personal computers like desktops, laptops, tablets and smartphones.</li>
+          <li><strong>Mini computers</strong> are mid-range, more powerful than microcomputers, used by small organizations (now mostly replaced by servers).</li>
+          <li><strong>Mainframe computers</strong> handle very large amounts of data and many users at the same time (banks, railways, big companies).</li>
+          <li><strong>Supercomputers</strong> are the fastest and most powerful, used for weather forecasting, space research, complex scientific calculations.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q5. A handheld device with a touch screen that can make phone calls and browse the internet is best called a:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q5" data-correct="true" /> Smartphone (microcomputer)</label>
+            <label><input type="radio" name="q5" data-correct="false" /> Mainframe</label>
+            <label><input type="radio" name="q5" data-correct="false" /> Supercomputer</label>
+            <label><input type="radio" name="q5" data-correct="false" /> Mini computer</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> A smartphone is a small personal computer, so it comes under microcomputers.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q6. Which type of computer is <strong>most suitable</strong> for complex weather forecasting models?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q6" data-correct="false" /> Desktop computer</label>
+            <label><input type="radio" name="q6" data-correct="false" /> Laptop</label>
+            <label><input type="radio" name="q6" data-correct="false" /> Mainframe</label>
+            <label><input type="radio" name="q6" data-correct="true" /> Supercomputer</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Supercomputers are used for highly complex and calculation-heavy tasks like weather forecasting.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q7. A bank that has thousands of customers and needs to process many transactions at the same time will most likely use a:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q7" data-correct="false" /> Smartphone</label>
+            <label><input type="radio" name="q7" data-correct="true" /> Mainframe computer</label>
+            <label><input type="radio" name="q7" data-correct="false" /> Tablet</label>
+            <label><input type="radio" name="q7" data-correct="false" /> Smartwatch</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Mainframes are designed to handle huge data and many users at the same time.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q8. Which of these is <strong>not</strong> a microcomputer?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q8" data-correct="false" /> Laptop</label>
+            <label><input type="radio" name="q8" data-correct="false" /> Desktop PC</label>
+            <label><input type="radio" name="q8" data-correct="true" /> Mainframe</label>
+            <label><input type="radio" name="q8" data-correct="false" /> Tablet</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Mainframe is a large, powerful computer, not a personal microcomputer.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Generations of Computers -->
+    <section class="topic" id="generations">
+      <div class="topic-header">
+        <h2>3. Generations of Computers</h2>
+        <span class="topic-label">Evolution over time</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>1st Generation (1940–1956)</strong> used vacuum tubes, were huge, slow and produced a lot of heat.</li>
+          <li><strong>2nd Generation (1956–1963)</strong> used transistors, smaller and faster than vacuum tube computers.</li>
+          <li><strong>3rd Generation (1964–1971)</strong> used integrated circuits (ICs), further smaller, cheaper and more reliable.</li>
+          <li><strong>4th Generation (1971–present)</strong> uses microprocessors (CPU on a single chip), giving rise to personal computers.</li>
+          <li><strong>5th Generation</strong> focuses on AI (Artificial Intelligence), natural language processing and very high-speed processing.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q9. First generation computers mainly used:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q9" data-correct="true" /> Vacuum tubes</label>
+            <label><input type="radio" name="q9" data-correct="false" /> Transistors</label>
+            <label><input type="radio" name="q9" data-correct="false" /> Integrated circuits</label>
+            <label><input type="radio" name="q9" data-correct="false" /> Microprocessors</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> 1st generation computers were built using vacuum tubes for circuitry and magnetic drums for memory.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q10. Microprocessors (CPU on a single chip) belong to which generation of computers?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q10" data-correct="false" /> 2nd Generation</label>
+            <label><input type="radio" name="q10" data-correct="false" /> 3rd Generation</label>
+            <label><input type="radio" name="q10" data-correct="true" /> 4th Generation</label>
+            <label><input type="radio" name="q10" data-correct="false" /> 5th Generation</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> 4th generation computers use microprocessors, which allowed the development of personal computers.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q11. Integrated circuits (ICs) were first used in:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q11" data-correct="false" /> 1st Generation</label>
+            <label><input type="radio" name="q11" data-correct="false" /> 2nd Generation</label>
+            <label><input type="radio" name="q11" data-correct="true" /> 3rd Generation</label>
+            <label><input type="radio" name="q11" data-correct="false" /> 5th Generation</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> 3rd generation computers used ICs, which made computers smaller and more reliable.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q12. Which generation of computers focuses on Artificial Intelligence (AI)?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q12" data-correct="false" /> 2nd Generation</label>
+            <label><input type="radio" name="q12" data-correct="false" /> 3rd Generation</label>
+            <label><input type="radio" name="q12" data-correct="false" /> 4th Generation</label>
+            <label><input type="radio" name="q12" data-correct="true" /> 5th Generation</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> 5th generation computers are aimed at AI, natural language and advanced processing.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CPU, System Unit, Microprocessors and Chips -->
+    <section class="topic" id="cpu">
+      <div class="topic-header">
+        <h2>4. CPU, System Unit, Microprocessors &amp; Chips</h2>
+        <span class="topic-label">Brain of the computer</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>CPU (Central Processing Unit)</strong> is called the “brain” of the computer.</li>
+          <li>CPU has mainly three parts: <strong>ALU</strong> (Arithmetic Logic Unit), <strong>CU</strong> (Control Unit) and <strong>Registers</strong>.</li>
+          <li><strong>ALU</strong> performs arithmetic (add, subtract) and logical (compare) operations.</li>
+          <li><strong>Control Unit</strong> controls and coordinates all activities inside the computer.</li>
+          <li><strong>System unit</strong> is the main cabinet that contains motherboard, CPU, RAM, power supply and other internal components.</li>
+          <li><strong>Microprocessor</strong> is a single chip that contains the entire CPU.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q13. Which part of the CPU performs arithmetic and logical operations?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q13" data-correct="true" /> ALU</label>
+            <label><input type="radio" name="q13" data-correct="false" /> Control Unit</label>
+            <label><input type="radio" name="q13" data-correct="false" /> Registers</label>
+            <label><input type="radio" name="q13" data-correct="false" /> Cache memory</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> ALU (Arithmetic Logic Unit) is responsible for all arithmetic and logical operations.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q14. Which of the following is <strong>not</strong> normally found inside the system unit (CPU cabinet)?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q14" data-correct="false" /> Motherboard</label>
+            <label><input type="radio" name="q14" data-correct="false" /> Power supply (SMPS)</label>
+            <label><input type="radio" name="q14" data-correct="false" /> Expansion cards</label>
+            <label><input type="radio" name="q14" data-correct="true" /> Joystick</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Joystick is an external input device. Motherboard, SMPS and expansion cards are inside the system unit.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q15. The full form of CPU is:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q15" data-correct="true" /> Central Processing Unit</label>
+            <label><input type="radio" name="q15" data-correct="false" /> Central Program Unit</label>
+            <label><input type="radio" name="q15" data-correct="false" /> Computer Processing Unit</label>
+            <label><input type="radio" name="q15" data-correct="false" /> Central Print Unit</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> CPU stands for Central Processing Unit.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q16. A microprocessor is:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q16" data-correct="true" /> A CPU on a single chip</label>
+            <label><input type="radio" name="q16" data-correct="false" /> Only a storage device</label>
+            <label><input type="radio" name="q16" data-correct="false" /> Only a monitor</label>
+            <label><input type="radio" name="q16" data-correct="false" /> A type of printer</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> A microprocessor integrates the whole CPU on a single chip.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Booting Process -->
+    <section class="topic" id="booting">
+      <div class="topic-header">
+        <h2>5. Booting Process</h2>
+        <span class="topic-label">Starting the computer</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Booting</strong> is the process of starting or restarting a computer.</li>
+          <li>When you turn on the power, the computer performs <strong>POST</strong> (Power-On Self Test) to check hardware.</li>
+          <li>After POST, the operating system is loaded from storage (HDD/SSD) into RAM.</li>
+          <li><strong>Cold booting</strong> = starting the computer when it was completely turned off.</li>
+          <li><strong>Warm booting</strong> = restarting the computer without turning off the power (for example, using Restart option).</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q17. The sequence of operations that a computer performs when power is turned on is called:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q17" data-correct="true" /> Booting</label>
+            <label><input type="radio" name="q17" data-correct="false" /> Formatting</label>
+            <label><input type="radio" name="q17" data-correct="false" /> Uploading</label>
+            <label><input type="radio" name="q17" data-correct="false" /> Defragmenting</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Starting the computer and loading the OS into memory is called booting.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q18. Restarting a computer without turning off the power is known as:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q18" data-correct="false" /> Cold booting</label>
+            <label><input type="radio" name="q18" data-correct="true" /> Warm booting</label>
+            <label><input type="radio" name="q18" data-correct="false" /> Hard reset</label>
+            <label><input type="radio" name="q18" data-correct="false" /> Power cycling</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Warm booting means restarting without completely cutting off the power.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q19. During POST, the computer mainly:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q19" data-correct="true" /> Checks the hardware components</label>
+            <label><input type="radio" name="q19" data-correct="false" /> Prints a document</label>
+            <label><input type="radio" name="q19" data-correct="false" /> Edits a file</label>
+            <label><input type="radio" name="q19" data-correct="false" /> Runs a game</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> POST stands for Power-On Self Test. It checks if hardware is working correctly.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q20. In the booting process, the operating system is loaded from:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q20" data-correct="false" /> Printer</label>
+            <label><input type="radio" name="q20" data-correct="true" /> Storage (HDD/SSD) to RAM</label>
+            <label><input type="radio" name="q20" data-correct="false" /> Keyboard to CPU</label>
+            <label><input type="radio" name="q20" data-correct="false" /> Monitor to CPU</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> OS is stored on secondary storage and loaded into RAM during boot.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Peripheral Devices -->
+    <section class="topic" id="peripherals">
+      <div class="topic-header">
+        <h2>6. Peripheral Devices</h2>
+        <span class="topic-label">External devices</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Peripherals</strong> are devices that are connected to the computer externally.</li>
+          <li>Examples: keyboard, mouse, printer, scanner, speakers, webcam, external hard disk.</li>
+          <li>Peripherals are usually input, output or storage devices.</li>
+          <li>They are connected using ports and cables (USB, HDMI, etc.) or wirelessly (Bluetooth, Wi-Fi).</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q21. Which of the following is a peripheral device?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q21" data-correct="false" /> ALU</label>
+            <label><input type="radio" name="q21" data-correct="true" /> Printer</label>
+            <label><input type="radio" name="q21" data-correct="false" /> Control Unit</label>
+            <label><input type="radio" name="q21" data-correct="false" /> Cache memory</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Printer is an external device connected to the computer, so it is a peripheral device.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q22. Which statement is <strong>correct</strong> about peripheral devices?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q22" data-correct="true" /> They are connected to the system unit to add input, output or storage functions.</label>
+            <label><input type="radio" name="q22" data-correct="false" /> They are always inside the CPU chip.</label>
+            <label><input type="radio" name="q22" data-correct="false" /> They store the operating system permanently.</label>
+            <label><input type="radio" name="q22" data-correct="false" /> They can work without any connection to the computer.</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Peripherals are external devices connected to the system unit to provide input, output or extra storage.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q23. Which of the following is <strong>not</strong> a peripheral device?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q23" data-correct="false" /> Mouse</label>
+            <label><input type="radio" name="q23" data-correct="true" /> ALU chip</label>
+            <label><input type="radio" name="q23" data-correct="false" /> Scanner</label>
+            <label><input type="radio" name="q23" data-correct="false" /> Speakers</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> ALU is part of the CPU inside the system unit, not an external peripheral.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q24. An external hard disk connected by USB to a laptop is:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q24" data-correct="true" /> A peripheral storage device</label>
+            <label><input type="radio" name="q24" data-correct="false" /> The CPU</label>
+            <label><input type="radio" name="q24" data-correct="false" /> An internal device</label>
+            <label><input type="radio" name="q24" data-correct="false" /> A printer</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> It is an external device used for storage, so it is a peripheral storage device.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Types of Storage -->
+    <section class="topic" id="storage">
+      <div class="topic-header">
+        <h2>7. Types of Storage</h2>
+        <span class="topic-label">Memory &amp; storage devices</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Primary memory</strong> (main memory) = RAM and ROM, directly accessed by the CPU.</li>
+          <li><strong>RAM</strong> is temporary (volatile) memory; contents are lost when power is off.</li>
+          <li><strong>ROM</strong> is permanent (non-volatile) memory; stores important instructions like BIOS.</li>
+          <li><strong>Secondary storage</strong> = hard disk, SSD, CDs/DVDs, pen drives, memory cards etc.</li>
+          <li>Secondary storage is non-volatile and used to store data and programs permanently.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q25. Which device mainly uses magnetic disks for storing data?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q25" data-correct="true" /> Hard disk drive (HDD)</label>
+            <label><input type="radio" name="q25" data-correct="false" /> Solid State Drive (SSD)</label>
+            <label><input type="radio" name="q25" data-correct="false" /> CD-ROM</label>
+            <label><input type="radio" name="q25" data-correct="false" /> Pen drive</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> HDDs use magnetic platters to store data, while SSDs and pen drives use flash memory, and CDs use optical storage.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q26. Which of the following is <strong>primary memory</strong>?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q26" data-correct="true" /> RAM</label>
+            <label><input type="radio" name="q26" data-correct="false" /> DVD</label>
+            <label><input type="radio" name="q26" data-correct="false" /> External hard disk</label>
+            <label><input type="radio" name="q26" data-correct="false" /> Pen drive</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> RAM is part of the primary memory (main memory) directly used by the CPU.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q27. Which type of memory is <strong>non-volatile</strong> (does not lose data when power is off)?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q27" data-correct="false" /> RAM</label>
+            <label><input type="radio" name="q27" data-correct="true" /> ROM</label>
+            <label><input type="radio" name="q27" data-correct="false" /> Cache</label>
+            <label><input type="radio" name="q27" data-correct="false" /> Register</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> ROM retains its contents even when power is switched off.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q28. Which device is most suitable for carrying small files from one computer to another in your pocket?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q28" data-correct="false" /> DVD</label>
+            <label><input type="radio" name="q28" data-correct="true" /> Pen drive</label>
+            <label><input type="radio" name="q28" data-correct="false" /> Internal HDD</label>
+            <label><input type="radio" name="q28" data-correct="false" /> Blu-ray disc</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Pen drives are small, portable flash drives ideal for carrying data.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Units of Memory -->
+    <section class="topic" id="memory-units">
+      <div class="topic-header">
+        <h2>8. Units of Memory</h2>
+        <span class="topic-label">Bits, bytes and beyond</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Bit</strong> (binary digit) is the smallest unit of data; it can be 0 or 1.</li>
+          <li><strong>Nibble</strong> = 4 bits.</li>
+          <li><strong>Byte</strong> = 8 bits.</li>
+          <li><strong>Common units:</strong> 1 KB ≈ 1024 bytes, 1 MB ≈ 1024 KB, 1 GB ≈ 1024 MB, 1 TB ≈ 1024 GB.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q29. One byte is equal to:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q29" data-correct="true" /> 8 bits</label>
+            <label><input type="radio" name="q29" data-correct="false" /> 4 bits</label>
+            <label><input type="radio" name="q29" data-correct="false" /> 16 bits</label>
+            <label><input type="radio" name="q29" data-correct="false" /> 2 bits</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> A byte is made up of 8 bits.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q30. Which is the largest unit of memory among the following?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q30" data-correct="false" /> Kilobyte (KB)</label>
+            <label><input type="radio" name="q30" data-correct="false" /> Megabyte (MB)</label>
+            <label><input type="radio" name="q30" data-correct="false" /> Gigabyte (GB)</label>
+            <label><input type="radio" name="q30" data-correct="true" /> Terabyte (TB)</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> TB &gt; GB &gt; MB &gt; KB, so TB is the largest among these.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q31. 1 KB (kilobyte) is approximately equal to:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q31" data-correct="true" /> 1024 bytes</label>
+            <label><input type="radio" name="q31" data-correct="false" /> 100 bytes</label>
+            <label><input type="radio" name="q31" data-correct="false" /> 512 bytes</label>
+            <label><input type="radio" name="q31" data-correct="false" /> 2048 bytes</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> In computers, 1 KB is taken as 1024 bytes.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q32. A nibble is:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q32" data-correct="false" /> 2 bits</label>
+            <label><input type="radio" name="q32" data-correct="true" /> 4 bits</label>
+            <label><input type="radio" name="q32" data-correct="false" /> 8 bits</label>
+            <label><input type="radio" name="q32" data-correct="false" /> 16 bits</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Nibble is a group of 4 bits.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 9. Inventions and Abbreviations -->
+    <section class="topic" id="inventions-abbr">
+      <div class="topic-header">
+        <h2>9. Inventions &amp; Abbreviations</h2>
+        <span class="topic-label">Who &amp; what terms mean</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Charles Babbage</strong> is called the “Father of the computer”.</li>
+          <li><strong>CPU</strong> = Central Processing Unit.</li>
+          <li><strong>RAM</strong> = Random Access Memory.</li>
+          <li><strong>ROM</strong> = Read Only Memory.</li>
+          <li><strong>GUI</strong> = Graphical User Interface.</li>
+          <li><strong>OS</strong> = Operating System.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q33. Who is known as the “Father of the computer”?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q33" data-correct="true" /> Charles Babbage</label>
+            <label><input type="radio" name="q33" data-correct="false" /> Bill Gates</label>
+            <label><input type="radio" name="q33" data-correct="false" /> Alan Turing</label>
+            <label><input type="radio" name="q33" data-correct="false" /> Steve Jobs</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Charles Babbage designed the Analytical Engine and is known as the Father of the computer.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q34. RAM stands for:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q34" data-correct="false" /> Read Access Memory</label>
+            <label><input type="radio" name="q34" data-correct="true" /> Random Access Memory</label>
+            <label><input type="radio" name="q34" data-correct="false" /> Rapid Access Machine</label>
+            <label><input type="radio" name="q34" data-correct="false" /> Random Allocation Memory</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> RAM = Random Access Memory, a type of primary memory.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q35. GUI stands for:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q35" data-correct="true" /> Graphical User Interface</label>
+            <label><input type="radio" name="q35" data-correct="false" /> General User Internet</label>
+            <label><input type="radio" name="q35" data-correct="false" /> Graphical Utility Input</label>
+            <label><input type="radio" name="q35" data-correct="false" /> Global User Interface</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> GUI means Graphical User Interface (windows, icons, buttons etc.).
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q36. ROM stands for:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q36" data-correct="true" /> Read Only Memory</label>
+            <label><input type="radio" name="q36" data-correct="false" /> Random Output Memory</label>
+            <label><input type="radio" name="q36" data-correct="false" /> Real Operating Memory</label>
+            <label><input type="radio" name="q36" data-correct="false" /> Read Optional Memory</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> ROM = Read Only Memory, permanent memory used to store important instructions.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. Operating System -->
+    <section class="topic" id="os">
+      <div class="topic-header">
+        <h2>10. Operating System (OS)</h2>
+        <span class="topic-label">Master control software</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li>An <strong>Operating System (OS)</strong> is system software that controls and manages the computer’s hardware and other software.</li>
+          <li>Examples: <strong>Windows</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Android</strong>, <strong>iOS</strong>.</li>
+          <li>OS provides a <strong>user interface</strong> (GUI or command line) to interact with the computer.</li>
+          <li>OS manages <strong>files</strong>, <strong>memory</strong>, <strong>input/output devices</strong>, and <strong>running programs</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q37. Which of the following is <strong>not</strong> an operating system?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q37" data-correct="false" /> Windows 10</label>
+            <label><input type="radio" name="q37" data-correct="false" /> Linux</label>
+            <label><input type="radio" name="q37" data-correct="true" /> MS Word</label>
+            <label><input type="radio" name="q37" data-correct="false" /> Android</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> MS Word is application software, not an operating system.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q38. Which of the following is <strong>not</strong> a function of an operating system?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q38" data-correct="false" /> Managing files and folders</label>
+            <label><input type="radio" name="q38" data-correct="false" /> Controlling input and output devices</label>
+            <label><input type="radio" name="q38" data-correct="false" /> Providing a user interface</label>
+            <label><input type="radio" name="q38" data-correct="true" /> Performing all calculations for the user in MS Excel</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Calculations in MS Excel are part of application software, not a direct function of the OS.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q39. Which of the following is an example of a mobile operating system?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q39" data-correct="false" /> Windows 7</label>
+            <label><input type="radio" name="q39" data-correct="true" /> Android</label>
+            <label><input type="radio" name="q39" data-correct="false" /> MS Excel</label>
+            <label><input type="radio" name="q39" data-correct="false" /> PowerPoint</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Android is a commonly used mobile operating system.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q40. The main purpose of an operating system is to:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q40" data-correct="false" /> Print documents only</label>
+            <label><input type="radio" name="q40" data-correct="true" /> Manage hardware and software resources</label>
+            <label><input type="radio" name="q40" data-correct="false" /> Design web pages</label>
+            <label><input type="radio" name="q40" data-correct="false" /> Play games</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> OS manages all hardware and software and provides a platform for applications.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11. Printers -->
+    <section class="topic" id="printers">
+      <div class="topic-header">
+        <h2>11. Printers</h2>
+        <span class="topic-label">Output on paper (hard copy)</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Printers</strong> are output devices that give <strong>hard copy</strong> (on paper).</li>
+          <li><strong>Impact printers</strong> (e.g., dot-matrix) strike the paper and make noise.</li>
+          <li><strong>Non-impact printers</strong> (e.g., inkjet, laser) do not strike the paper and are quieter and faster.</li>
+          <li><strong>Inkjet printers</strong> are good for high-quality color prints and photos.</li>
+          <li><strong>Laser printers</strong> are faster and good for high volume and sharp text.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q41. Which of the following is an <strong>impact</strong> printer?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q41" data-correct="true" /> Dot-matrix printer</label>
+            <label><input type="radio" name="q41" data-correct="false" /> Inkjet printer</label>
+            <label><input type="radio" name="q41" data-correct="false" /> Laser printer</label>
+            <label><input type="radio" name="q41" data-correct="false" /> Thermal printer</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Dot-matrix printers use pins striking the ink ribbon and paper, so they are impact printers.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q42. For printing high-quality color photographs at home, which printer is usually preferred?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q42" data-correct="false" /> Dot-matrix printer</label>
+            <label><input type="radio" name="q42" data-correct="true" /> Inkjet printer</label>
+            <label><input type="radio" name="q42" data-correct="false" /> Line printer</label>
+            <label><input type="radio" name="q42" data-correct="false" /> Typewriter</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Inkjet printers produce high-quality color images, suitable for photos.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q43. Which of these is a <strong>non-impact</strong> printer?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q43" data-correct="false" /> Dot-matrix printer</label>
+            <label><input type="radio" name="q43" data-correct="true" /> Laser printer</label>
+            <label><input type="radio" name="q43" data-correct="false" /> Line printer</label>
+            <label><input type="radio" name="q43" data-correct="false" /> Drum printer</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Laser printers do not strike the paper; they are non-impact printers.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q44. Printer output on paper is known as:
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q44" data-correct="true" /> Hard copy</label>
+            <label><input type="radio" name="q44" data-correct="false" /> Soft copy</label>
+            <label><input type="radio" name="q44" data-correct="false" /> Source code</label>
+            <label><input type="radio" name="q44" data-correct="false" /> Firmware</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Output on paper is called hard copy; output on screen is soft copy.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 12. Input / Output Devices -->
+    <section class="topic" id="io-devices">
+      <div class="topic-header">
+        <h2>12. Input / Output Devices</h2>
+        <span class="topic-label">Communication with the computer</span>
+      </div>
+
+      <div class="key-points">
+        <h3>Key Points</h3>
+        <ul>
+          <li><strong>Input devices</strong> send data to the computer (keyboard, mouse, scanner, microphone, webcam).</li>
+          <li><strong>Output devices</strong> show results from the computer (monitor, printer, speakers, projector).</li>
+          <li>Some devices can work as <strong>both input and output</strong>, e.g., touchscreen, modem.</li>
+        </ul>
+      </div>
+
+      <div class="questions">
+        <h3>Quiz Questions</h3>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q45. Which of the following is an <strong>input</strong> device?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q45" data-correct="true" /> Scanner</label>
+            <label><input type="radio" name="q45" data-correct="false" /> Speaker</label>
+            <label><input type="radio" name="q45" data-correct="false" /> Printer</label>
+            <label><input type="radio" name="q45" data-correct="false" /> Projector</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> A scanner sends images/documents into the computer, so it is an input device.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q46. Which device can act as <strong>both</strong> input and output device?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q46" data-correct="false" /> Keyboard</label>
+            <label><input type="radio" name="q46" data-correct="false" /> Printer</label>
+            <label><input type="radio" name="q46" data-correct="true" /> Touchscreen</label>
+            <label><input type="radio" name="q46" data-correct="false" /> Speaker</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> A touchscreen displays output (like a monitor) and also takes input by touch.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q47. Which of the following is an <strong>output</strong> device?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q47" data-correct="false" /> Mouse</label>
+            <label><input type="radio" name="q47" data-correct="true" /> Speaker</label>
+            <label><input type="radio" name="q47" data-correct="false" /> Keyboard</label>
+            <label><input type="radio" name="q47" data-correct="false" /> Scanner</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Speakers give sound output from the computer.
+          </div>
+        </article>
+
+        <article class="question-block">
+          <p class="question-text">
+            Q48. Which of these is <strong>correctly matched</strong>?
+          </p>
+          <div class="options">
+            <label><input type="radio" name="q48" data-correct="true" /> Keyboard – Input</label>
+            <label><input type="radio" name="q48" data-correct="false" /> Monitor – Input</label>
+            <label><input type="radio" name="q48" data-correct="false" /> Printer – Input</label>
+            <label><input type="radio" name="q48" data-correct="false" /> Scanner – Output</label>
+          </div>
+          <div class="feedback"></div>
+          <div class="explanation">
+            <strong>Explanation:</strong> Keyboard sends data to the computer, so it is an input device.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="btn-group">
+        <button id="check-answers">
+          ✅ Check Answers
+        </button>
+        <button id="reset-quiz">
+          🔁 Reset Quiz
+        </button>
+      </div>
+      <div>
+        <div id="result">Your score will appear here.</div>
+        <div class="hint">Tip: First read the Key Points of each topic, then try to answer without looking back.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const checkBtn = document.getElementById("check-answers");
+    const resetBtn = document.getElementById("reset-quiz");
+    const resultDiv = document.getElementById("result");
+
+    checkBtn.addEventListener("click", () => {
+      const questions = document.querySelectorAll(".question-block");
+      let score = 0;
+      let total = questions.length;
+
+      questions.forEach((q) => {
+        const selected = q.querySelector("input[type='radio']:checked");
+        const feedback = q.querySelector(".feedback");
+        const explanation = q.querySelector(".explanation");
+
+        // Reset previous state
+        q.classList.remove("correct", "incorrect");
+        feedback.textContent = "";
+        feedback.className = "feedback";
+        if (explanation) {
+          explanation.style.display = "block"; // always show explanation after checking
+        }
+
+        if (!selected) {
+          feedback.textContent = "No option selected. Please choose an answer.";
+          feedback.classList.add("neutral");
+          return;
+        }
+
+        if (selected.dataset.correct === "true") {
+          score++;
+          feedback.textContent = "Correct!";
+          feedback.classList.add("correct");
+          q.classList.add("correct");
+        } else {
+          feedback.textContent = "Incorrect.";
+          feedback.classList.add("incorrect");
+          q.classList.add("incorrect");
+        }
+      });
+
+      resultDiv.textContent = `Your score: ${score} / ${total}`;
+    });
+
+    resetBtn.addEventListener("click", () => {
+      const questions = document.querySelectorAll(".question-block");
+      questions.forEach((q) => {
+        q.classList.remove("correct", "incorrect");
+        const selected = q.querySelector("input[type='radio']:checked");
+        if (selected) selected.checked = false;
+        const feedback = q.querySelector(".feedback");
+        if (feedback) {
+          feedback.textContent = "";
+          feedback.className = "feedback";
+        }
+        const explanation = q.querySelector(".explanation");
+        if (explanation) {
+          explanation.style.display = "none";
+        }
+      });
+      resultDiv.textContent = "Your score will appear here.";
+    });
+  </script>
+</body>
+</html>
